@@ -209,7 +209,7 @@ export const createCartsCollection: (props: Props) => CollectionConfig = (props)
         access.isDocumentOwner,
         hasCartSecretAccess(allowGuestCarts),
       ),
-      read: accessOR(access.isAdmin, access.isDocumentOwner, hasCartSecretAccess(allowGuestCarts)),
+      read: accessOR(access.isAdmin, access.isAuthenticated, hasCartSecretAccess(allowGuestCarts)),
       update: accessOR(
         access.isAdmin,
         access.isDocumentOwner,
